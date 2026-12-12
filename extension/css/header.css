@@ -871,3 +871,89 @@ body.dark-mode .menu-btn:hover {
 .popup-nav:hover {
   background: rgba(111, 163, 58, 1);
 }
+
+/* =========================
+   SOLO VERSIÓN SERVIDOR (templates/dashboard_header.html)
+   Aviso sin token, estado del capturador y "Pegar token manualmente".
+========================= */
+.cuenta-aviso {
+  margin: 0;
+  max-width: 280px;
+  font-size: 0.85em;
+  line-height: 1.35;
+  text-align: right;
+  color: var(--muted);
+}
+
+#capture-status {
+  grid-column: 1 / -1;
+  justify-self: center;
+  font-size: 0.95rem;
+}
+
+#capture-status:empty {
+  display: none;
+}
+
+#dashboard-actions form {
+  margin: 0;
+}
+
+a.menu-btn,
+summary.menu-btn {
+  box-sizing: border-box;
+  text-decoration: none;
+}
+
+summary.menu-btn {
+  display: flex;
+}
+
+.token-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px !important;
+}
+
+.token-form input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--surface-border);
+  background: var(--chip-bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9em;
+}
+
+.token-form input:focus {
+  outline: none;
+  border-color: var(--chip-active-bg);
+  box-shadow: 0 0 0 3px rgba(111, 163, 58, 0.15);
+}
+
+.token-form .menu-btn {
+  justify-content: center;
+  background: var(--chip-active-bg);
+  color: #fff;
+}
+
+/* Menú de acciones un poco más ancho: los textos entran en una línea */
+#dashboard-actions {
+  min-width: 290px;
+}
+
+.menu-btn {
+  text-align: left;
+}
+
+@media (max-width: 960px) {
+  .cuenta-aviso {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    max-width: none;
+    text-align: left;
+  }
+}

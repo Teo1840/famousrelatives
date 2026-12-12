@@ -1,0 +1,959 @@
+/* Encabezado, menú, filtros y estilo general. Mismo archivo que extension/css/header.css: mantenerlos iguales. */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-menu {
+  position: relative;
+}
+
+.btn-actions-toggle {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: var(--chip-bg, #e0e0e0);
+  color: var(--chip-text, #333);
+  font-size: 20px;
+  font-weight: bold;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-actions-toggle:hover,
+.btn-actions-toggle.active {
+  background: var(--chip-active-bg, rgb(132, 185, 67));
+  color: var(--chip-active-text, white);
+}
+
+/* Punto rojo: hay personas en el CSV que todavía no se buscaron */
+.btn-actions-toggle,
+#btn-buscar-nuevas {
+  position: relative;
+}
+
+.has-dot::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #e53935;
+  box-shadow: 0 0 0 2px var(--popup-bg, #fff);
+}
+
+#btn-buscar-nuevas.has-dot::after {
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+}
+
+#dashboard-actions {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  min-width: 240px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--popup-bg, #fff);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  z-index: 400;
+}
+
+/* Modo claro/oscuro dentro del menú de configuración */
+#opcion-modo-oscuro {
+  justify-content: center;
+  min-width: 0;
+  padding: 4px 0;
+}
+
+#dashboard-actions.open {
+  display: flex;
+}
+
+#dashboard-actions summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+#dashboard-actions summary::-webkit-details-marker {
+  display: none;
+}
+
+/* From Uiverse.io by Mhyar-nsi */
+.menu-btn {
+  background-color: #f3f7fe;
+  color: #3b82f6;
+  border: none;
+  cursor: pointer;
+  border-radius: 8px;
+  width: 100%;
+  height: 45px;
+  transition: 0.3s;
+  font-family: inherit;
+  font-size: 0.9em;
+}
+
+.menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+#dashboard-header .icon {
+  flex-shrink: 0;
+}
+
+.header-actions > p,
+#capture-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.menu-btn:hover {
+  background-color: #3b82f6;
+  box-shadow: 0 0 0 5px #3b83f65f;
+  color: #fff;
+}
+
+.settings-menu {
+  position: relative;
+}
+
+/* From Uiverse.io by vinodjangid07 */
+.filter {
+  width: 50px;
+  height: 50px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(0, 0, 0, 0.192);
+  cursor: pointer;
+  box-shadow: 0px 10px 10px rgba(0, 0, 0, 0.021);
+  transition: all 0.3s;
+}
+
+.filter svg {
+  height: 16px;
+  fill: rgb(77, 77, 77);
+  transition: all 0.3s;
+}
+
+.filter:hover {
+  box-shadow: 0px 10px 10px rgba(0, 0, 0, 0.11);
+  background-color: rgb(59, 59, 59);
+}
+
+.filter:hover svg {
+  fill: white;
+}
+
+#settings-actions {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  min-width: 200px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--popup-bg, #fff);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  z-index: 400;
+}
+
+#settings-actions.open {
+  display: flex;
+}
+
+#settings-actions .switch-wrapper {
+  min-width: 0;
+  align-items: center;
+}
+
+#settings-actions .status-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 190px;
+  line-height: 1.3;
+}
+.cercania-slider-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Ancho: unos 7px por paso (50 puestos) para poder moverlo de a 1 con el mouse */
+#slider-maxCercania {
+  width: clamp(160px, 28vw, 360px);
+  accent-color: var(--switch-track-on);
+  cursor: pointer;
+}
+
+
+/* Panel "Iniciá sesión en FamilySearch" */
+#login-panel {
+  max-width: 520px;
+  margin: 40px auto;
+  padding: 28px 24px;
+  border-radius: 12px;
+  background: var(--popup-bg, #fff);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  line-height: 1.5;
+}
+
+#login-panel .menu-btn {
+  max-width: 320px;
+  margin-top: 12px;
+  font-size: 1em;
+}
+
+#app-aviso {
+  margin: 8px auto 0;
+  max-width: 720px;
+  text-align: center;
+}
+
+#app-aviso.error {
+  color: #e53935;
+  font-weight: 600;
+}
+
+#cuenta-estado {
+  margin: 0;
+}
+
+/* Título con el arbolito de la extensión */
+.app-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.app-logo {
+  width: 1.6em;
+  height: 1.6em;
+  flex-shrink: 0;
+}
+
+/* =========================
+   ENCABEZADO RESPONSIVE
+   Título al centro y menú a la derecha (grilla, sin position:absolute,
+   así el nombre de la cuenta nunca tapa el título).
+========================= */
+.title-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 18px 20px 0;
+  box-sizing: border-box;
+}
+
+.title-row h1 {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+}
+
+/* Sus hijos (menú y progreso) se ubican en la grilla de .title-row */
+#dashboard-header {
+  display: contents;
+}
+
+.header-actions {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+  min-width: 0;
+}
+
+#cuenta-estado {
+  display: block;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.9em;
+}
+
+#cuenta-estado[hidden],
+#progreso-busqueda[hidden] {
+  display: none;
+}
+
+#progreso-busqueda {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+/* =========================
+   LEYENDA
+========================= */
+#color-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 22px;
+  width: calc(100% - 24px);
+  max-width: 1000px;
+  margin: 14px auto 0;
+  box-sizing: border-box;
+  line-height: 1.5;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  text-align: left;
+}
+
+.legend-item .border-sample {
+  flex-shrink: 0;
+}
+
+.legend-hint {
+  flex-basis: 100%;
+  opacity: 0.75;
+  font-size: 0.95em;
+}
+
+/* =========================
+   BARRA DE FILTROS
+========================= */
+.toolbar {
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  width: calc(100% - 24px);
+  max-width: 1260px;
+  margin: 16px auto 10px;
+  padding: 12px 18px;
+  box-sizing: border-box;
+  border-radius: 12px;
+  background: var(--card-bg);
+  box-shadow: 0 1px 4px var(--card-shadow);
+  transition: background 0.3s;
+}
+
+.pais-dropdown-caret {
+  margin-left: auto;
+}
+
+/* Botón de opciones: mismo tamaño que el de descarga y con modo oscuro */
+.filter {
+  width: 44px;
+  height: 44px;
+  background: var(--btn-bg);
+}
+
+.filter:hover,
+.settings-menu:has(#settings-actions.open) .filter {
+  background-color: var(--btn-hover);
+  border-color: transparent;
+}
+
+.settings-menu:has(#settings-actions.open) .filter svg {
+  fill: white;
+}
+
+body.dark-mode .filter {
+  border-color: var(--border);
+}
+
+body.dark-mode .filter svg {
+  fill: var(--text);
+}
+
+/* Panel de opciones: texto alineado a la izquierda y clickeable */
+#settings-actions {
+  min-width: 280px;
+}
+
+#settings-actions .switch-wrapper {
+  gap: 12px;
+}
+
+#settings-actions .status-text {
+  flex: 1;
+  width: auto;
+  justify-content: flex-start;
+  text-align: left;
+  cursor: pointer;
+}
+
+#settings-actions .switch {
+  flex-shrink: 0;
+}
+
+/* Chips de categorías: bajan de renglón en vez de salirse de la pantalla */
+.topic-filters {
+  flex-wrap: wrap;
+  gap: 8px;
+  width: calc(100% - 24px);
+  max-width: 1000px;
+  margin: 14px auto 6px;
+}
+
+.topic-filters:empty {
+  display: none;
+}
+
+#topic-description {
+  width: calc(100% - 24px);
+  box-sizing: border-box;
+}
+
+/* Botones del menú en modo oscuro */
+body.dark-mode .menu-btn {
+  background-color: #232a36;
+  color: #8fb4ff;
+}
+
+body.dark-mode .menu-btn:hover {
+  background-color: #3b82f6;
+  color: #fff;
+}
+
+/* Foco visible para quien usa el teclado */
+.toolbar button:focus-visible,
+.header-actions button:focus-visible,
+.topic-chip:focus-visible,
+#slider-maxCercania:focus-visible {
+  outline: 2px solid var(--chip-active-bg);
+  outline-offset: 2px;
+}
+
+.switch input:focus-visible + .slider {
+  outline: 2px solid var(--chip-active-bg);
+  outline-offset: 2px;
+}
+
+/* En pantallas táctiles no hay hover: el tooltip quedaría trabado */
+@media (hover: none) {
+  .tooltip { display: none; }
+}
+
+/* =========================
+   VENTANA MEDIANA: título a la izquierda, menú a la derecha
+   y el nombre de la cuenta en su propio renglón.
+========================= */
+@media (max-width: 960px) {
+  .title-row {
+    grid-template-columns: 1fr auto;
+    padding: 14px 16px 0;
+  }
+
+  .title-row h1 {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  .header-actions {
+    display: contents;
+  }
+
+  .header-menu {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  #cuenta-estado {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    max-width: 100%;
+  }
+}
+
+/* =========================
+   CELULAR / VENTANA ANGOSTA
+========================= */
+@media (max-width: 760px) {
+  .title-row {
+    padding: 12px 12px 0;
+  }
+
+  .title-row h1 {
+    gap: 8px;
+    font-size: 1.5rem;
+  }
+
+  #dashboard-actions {
+    min-width: 0;
+    width: min(280px, calc(100vw - 24px));
+  }
+
+  #color-legend {
+    flex-direction: column;
+    align-items: flex-start;
+    font-size: 0.82em;
+    padding: 10px 14px;
+  }
+
+  .legend-hint {
+    text-align: left;
+  }
+
+  /* Filtros apilados, uno por renglón y a todo el ancho */
+  .toolbar {
+    gap: 14px;
+    padding: 14px;
+  }
+
+  .cercania-slider-wrapper {
+    order: 1;
+    flex: 1 1 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
+
+  #slider-maxCercania {
+    width: 100%;
+    height: 28px;
+    margin: 0;
+  }
+
+  .toolbar .ancestro-filter-wrapper {
+    order: 2;
+    flex: 1 1 100%;
+  }
+
+  .toolbar .ancestro-filter-wrapper > .status-text {
+    flex: 0 0 72px;
+  }
+
+  .toolbar .pais-dropdown {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .toolbar .filtro-select {
+    width: 100%;
+    max-width: none;
+    min-height: 40px;
+  }
+
+  .pais-dropdown-list {
+    width: 100%;
+    max-width: calc(100vw - 24px);
+    box-sizing: border-box;
+  }
+
+  .pais-dropdown-list li {
+    white-space: normal;
+  }
+
+  /* Descargar y Opciones juntos al final */
+  .btn-download {
+    order: 3;
+    width: 44px;
+    height: 44px;
+  }
+
+  .settings-menu {
+    order: 4;
+  }
+
+  /* Opciones como panel inferior, fácil de usar con el pulgar */
+  #settings-actions {
+    position: fixed;
+    top: auto;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    min-width: 0;
+    max-height: 70vh;
+    overflow-y: auto;
+    padding: 16px;
+    gap: 14px;
+    border-radius: 14px;
+    box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  #list-count {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 400px) {
+  .title-row h1 {
+    font-size: 1.3rem;
+  }
+}
+
+/* =========================
+   TAMAÑO DE LETRA
+   Un poco más grande en toda la página (casi todo usa em, así que escala solo).
+========================= */
+body {
+  font-size: 17px;
+}
+
+.status-text {
+  font-size: 15px;
+}
+
+#list-count {
+  font-size: 26px;
+}
+
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  #list-count { font-size: 21px; }
+}
+
+/* =========================
+   ESTILO MÁS SUAVE
+   Fondo cálido, superficies blancas con bordes finos, sombras livianas
+   y un solo color de acento (verde) en toda la página.
+========================= */
+:root {
+  --bg: #f3f5ef;
+  --text: #2b2f2a;
+  --title: #1d2b16;
+  --muted: #6b7266;
+  --surface-border: #e3e7dc;
+  --card-shadow: rgba(40, 60, 20, 0.08);
+  --card-hover-shadow: rgba(40, 60, 20, 0.16);
+  --popup-pre: #eef2e8;
+  --chip-bg: #ffffff;
+  --chip-text: #3d4438;
+  --chip-active-bg: #6fa33a;
+  --btn-hover: #6fa33a;
+  --switch-track-on: #6fa33a;
+  --card-kin-border: #7cb342;
+}
+
+body.dark-mode {
+  --bg: #12151a;
+  --muted: #9aa3ad;
+  --surface-border: #262b33;
+  --popup-pre: #1a1e25;
+  --chip-bg: #1c2027;
+  --chip-active-bg: #7cb342;
+  --card-kin-border: #7cb342;
+}
+
+body {
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Título */
+.title-row h1 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Superficies (leyenda, barra de filtros, tarjetas) con el mismo lenguaje */
+#color-legend {
+  background: transparent;
+  border: 1px dashed var(--surface-border);
+  color: var(--muted);
+}
+
+#color-legend strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.toolbar {
+  border: 1px solid var(--surface-border);
+  box-shadow: 0 4px 16px var(--card-shadow);
+  border-radius: 16px;
+}
+
+/* Desplegables: blancos, borde neutro y verde solo al pasar el mouse */
+.filtro-select {
+  background: var(--chip-bg);
+  border: 1px solid var(--surface-border);
+  border-radius: 10px;
+  padding: 7px 12px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.pais-dropdown-btn:not(:disabled):hover,
+.pais-dropdown-btn[aria-expanded="true"] {
+  border-color: var(--chip-active-bg);
+  box-shadow: 0 0 0 3px rgba(111, 163, 58, 0.15);
+}
+
+.pais-dropdown-list {
+  border: 1px solid var(--surface-border);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* Botones redondos de descarga y opciones: mismo estilo */
+.btn-download,
+.filter {
+  background: var(--chip-bg);
+  border: 1px solid var(--surface-border);
+  box-shadow: none;
+}
+
+.filter {
+  border-radius: 50%;
+}
+
+/* Categorías: píldoras con borde, la elegida en verde */
+.topic-chip {
+  background: var(--chip-bg);
+  border: 1px solid var(--surface-border);
+  padding: 6px 16px;
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s;
+}
+
+.topic-chip:hover {
+  background: var(--chip-bg);
+  color: var(--chip-active-bg);
+  border-color: var(--chip-active-bg);
+}
+
+.topic-chip.active {
+  background: var(--chip-active-bg);
+  border-color: var(--chip-active-bg);
+  color: var(--chip-active-text);
+}
+
+#topic-description {
+  background: var(--popup-pre);
+  border-radius: 12px;
+  color: var(--muted);
+}
+
+/* Contador */
+#list-count {
+  font-weight: 600;
+  color: var(--title);
+  letter-spacing: -0.01em;
+}
+
+/* Tarjetas: borde más fino (sigue siendo continuo o punteado), foto redonda */
+.grid-container {
+  gap: 22px;
+  padding: 0 12px;
+  box-sizing: border-box;
+}
+
+.card {
+  border-width: 2px;
+  border-radius: 16px;
+  padding: 18px 16px;
+  box-shadow: 0 4px 14px var(--card-shadow);
+  box-sizing: border-box;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px var(--card-hover-shadow);
+}
+
+.card img {
+  width: 110px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--popup-pre);
+  background: var(--popup-pre);
+}
+
+.card h3 {
+  margin: 10px 0 4px;
+  color: var(--title);
+  line-height: 1.25;
+}
+
+.card small {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.card small i {
+  color: var(--card-kin-border);
+  font-style: normal;
+  font-weight: 600;
+}
+
+.card-wiki {
+  margin-top: 10px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--popup-pre);
+  color: var(--chip-active-bg);
+}
+
+.card-wiki:hover {
+  text-decoration: none;
+  background: var(--chip-active-bg);
+  color: var(--chip-active-text);
+}
+
+/* Menús desplegables (acciones y opciones) */
+#dashboard-actions,
+#settings-actions {
+  border: 1px solid var(--surface-border);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+}
+
+.menu-btn {
+  justify-content: flex-start;
+  padding: 0 14px;
+  background-color: transparent;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.menu-btn:hover {
+  background-color: var(--popup-pre);
+  color: var(--chip-active-bg);
+  box-shadow: none;
+}
+
+body.dark-mode .menu-btn {
+  background-color: transparent;
+  color: var(--text);
+}
+
+body.dark-mode .menu-btn:hover {
+  background-color: var(--popup-pre);
+  color: var(--chip-active-bg);
+}
+
+#login-panel .menu-btn {
+  justify-content: center;
+  background: var(--chip-active-bg);
+  color: #fff;
+}
+
+#login-panel .menu-btn:hover {
+  filter: brightness(1.08);
+  color: #fff;
+}
+
+.btn-actions-toggle {
+  background: var(--chip-bg);
+  border: 1px solid var(--surface-border);
+}
+
+/* Flechas del popup en el verde de la página */
+.popup-nav {
+  background: rgba(111, 163, 58, 0.85);
+}
+
+.popup-nav:hover {
+  background: rgba(111, 163, 58, 1);
+}
+
+/* =========================
+   SOLO VERSIÓN SERVIDOR (templates/dashboard_header.html)
+   Aviso sin token, estado del capturador y "Pegar token manualmente".
+========================= */
+.cuenta-aviso {
+  margin: 0;
+  max-width: 280px;
+  font-size: 0.85em;
+  line-height: 1.35;
+  text-align: right;
+  color: var(--muted);
+}
+
+#capture-status {
+  grid-column: 1 / -1;
+  justify-self: center;
+  font-size: 0.95rem;
+}
+
+#capture-status:empty {
+  display: none;
+}
+
+#dashboard-actions form {
+  margin: 0;
+}
+
+a.menu-btn,
+summary.menu-btn {
+  box-sizing: border-box;
+  text-decoration: none;
+}
+
+summary.menu-btn {
+  display: flex;
+}
+
+.token-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px !important;
+}
+
+.token-form input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--surface-border);
+  background: var(--chip-bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9em;
+}
+
+.token-form input:focus {
+  outline: none;
+  border-color: var(--chip-active-bg);
+  box-shadow: 0 0 0 3px rgba(111, 163, 58, 0.15);
+}
+
+.token-form .menu-btn {
+  justify-content: center;
+  background: var(--chip-active-bg);
+  color: #fff;
+}
+
+/* Menú de acciones un poco más ancho: los textos entran en una línea */
+#dashboard-actions {
+  min-width: 290px;
+}
+
+.menu-btn {
+  text-align: left;
+}
+
+@media (max-width: 960px) {
+  .cuenta-aviso {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    max-width: none;
+    text-align: left;
+  }
+}
