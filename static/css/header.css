@@ -873,6 +873,105 @@ body.dark-mode .menu-btn:hover {
 }
 
 /* =========================
+   POPUP DE PERSONA
+   Mismo estilo que las tarjetas: foto redonda, título, parentesco
+   en verde y botón de Wikipedia en forma de píldora.
+========================= */
+.popup-content {
+  border: 1px solid var(--surface-border);
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 16px 40px var(--card-hover-shadow);
+}
+
+.popup-content .flex-container {
+  align-items: flex-start;
+  gap: 24px;
+}
+
+#popup-body {
+  flex: 0 0 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+#popup-body img {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--popup-pre);
+  background: var(--popup-pre);
+  box-shadow: 0 4px 14px var(--card-shadow);
+}
+
+#popup-body h3 {
+  margin: 14px 0 6px;
+  font-size: 1.5em;
+  color: var(--title);
+  line-height: 1.25;
+}
+
+#popup-body p {
+  margin: 4px 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+#popup-body p b {
+  color: var(--text);
+  font-weight: 600;
+}
+
+#popup-body p i {
+  color: var(--card-kin-border);
+  font-style: normal;
+  font-weight: 600;
+}
+
+#popup-body p a {
+  color: var(--chip-active-bg);
+  font-weight: 600;
+}
+
+#popup-body .card-wiki {
+  margin: 12px 0 2px;
+}
+
+#popup-body pre {
+  align-self: stretch;
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  border: 1px solid var(--surface-border);
+  border-radius: 12px;
+  background: var(--popup-pre);
+  color: var(--text);
+  font-size: 0.85em;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.popup-content #mynetwork {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 1px solid var(--surface-border);
+  border-radius: 14px;
+}
+
+@media (max-width: 760px) {
+  .popup-content .flex-container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #popup-body {
+    flex-basis: auto;
+  }
+}
+
+/* =========================
    SOLO VERSIÓN SERVIDOR (templates/dashboard_header.html)
    Aviso sin token, estado del capturador y "Pegar token manualmente".
 ========================= */

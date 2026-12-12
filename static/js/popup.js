@@ -114,11 +114,12 @@ function renderPopupInfo(a) {
     : (a.relationshipDescription || '');
 
   container.innerHTML = `
-    <h3>${a.name}</h3>
     <img src="${a.portraitUrl || 'https://upload.wikimedia.org/wikipedia/commons/9/99/Sample_User_Icon.png'}" width="200" onerror="this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/commons/9/99/Sample_User_Icon.png'">
+    <h3>${a.name}</h3>
     <p><i>${relDesc}</i></p>
     <p><b>${'Cercanía'}:</b> ${valor}</p>
     <p><b>Código:</b> <a href="https://www.familysearch.org/en/tree/person/details/${a.person_code}" target="_blank" rel="noopener">${a.person_code}</a></p>
+    ${a.wiki ? `<a class="card-wiki" href="${a.wiki}" target="_blank" rel="noopener">Wikipedia ↗</a>` : ""}
     <pre>${a.detalle || ''}</pre>
   `;
 }

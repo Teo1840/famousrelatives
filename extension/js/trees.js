@@ -254,13 +254,21 @@ export async function generateTrees(famosos, viewer, { forceRefresh = false, onP
   if (expired) throw expired;
 
   // Foto de perfil del usuario: se guarda aparte y se aplica al mostrar.
+  await actualizarFotoPerfil(viewer);
+}
+
+// Consulta la foto de perfil del usuario en FamilySearch y la guarda.
+// Devuelve la URL, o null si no tiene foto o no se pudo consultar.
+export async function actualizarFotoPerfil(viewer) {
   try {
     const portrait = await fetchPortrait(viewer);
     const url = portrait && portrait !== NO_RELATIONSHIP ? portrait._links?.thumbSquare?.href : null;
     if (url) await guardarRetrato(viewer, url);
+    return url || null;
   } catch (e) {
     if (e instanceof SessionExpired) throw e;
     console.warn("No se pudo obtener la foto de perfil:", e);
+    return null;
   }
 }
 

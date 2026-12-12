@@ -106,12 +106,14 @@ function renderPopupInfo(a) {
   const relDesc = describePath(a, useDirect && a.directPath != null);
 
   const code = String(a.person_code ?? '');
+  const wiki = safeUrl(a.wiki);
   container.innerHTML = `
-    <h3>${escapeHtml(a.name)}</h3>
     <img src="${safeUrl(a.portraitUrl, 'https://upload.wikimedia.org/wikipedia/commons/9/99/Sample_User_Icon.png')}" width="200" alt="${escapeHtml(a.name)}">
+    <h3>${escapeHtml(a.name)}</h3>
     <p><i>${escapeHtml(relDesc)}</i></p>
     <p><b>Cercanía:</b> ${escapeHtml(valor)}</p>
     <p><b>Código:</b> <a href="https://www.familysearch.org/es/tree/person/details/${encodeURIComponent(code)}" target="_blank" rel="noopener">${escapeHtml(code)}</a></p>
+    ${wiki ? `<a class="card-wiki" href="${wiki}" target="_blank" rel="noopener">Wikipedia ↗</a>` : ""}
     <pre>${escapeHtml(a.detalle)}</pre>
   `;
 

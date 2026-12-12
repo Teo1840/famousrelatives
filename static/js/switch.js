@@ -63,8 +63,10 @@ export function initSwitches() {
 
     let list = getActiveList();
 
-    if (window.activeTopicFilter) {
-      list = list.filter(a => (a.topics ?? []).includes(window.activeTopicFilter));
+    // Varias categorías a la vez: se ven los árboles que tengan cualquiera de ellas.
+    const temas = window.activeTopicFilters || [];
+    if (temas.length) {
+      list = list.filter(a => (a.topics ?? []).some(t => temas.includes(t)));
     }
 
     const cercaniaSlider = document.getElementById("slider-maxCercania");
@@ -115,20 +117,38 @@ export function initSwitches() {
     `
   };
 
-  function showTopicDescription(topic) {
+  const escaparHtml = s => String(s).replace(/[&<>"']/g, c =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+  // Descripción de las categorías elegidas; con varias, cada una con su nombre.
+  function showTopicDescription() {
     const el = document.getElementById("topic-description");
     if (!el) return;
-    const html = topic && TOPIC_DESCRIPTIONS[topic];
-    el.innerHTML = html || "";
+    const conDescripcion = (window.activeTopicFilters || []).filter(t => TOPIC_DESCRIPTIONS[t]);
+    const html = conDescripcion.length === 1
+      ? TOPIC_DESCRIPTIONS[conDescripcion[0]]
+      : conDescripcion.map(t => `<strong>${escaparHtml(t)}:</strong> ${TOPIC_DESCRIPTIONS[t]}`).join("<br><br>");
+    el.innerHTML = html;
     el.style.display = html ? "block" : "none";
   }
 
-  function selectTopic(topic) {
-    window.activeTopicFilter = topic || null;
+  function marcarChips() {
+    const activos = window.activeTopicFilters || [];
     document.querySelectorAll(".topic-chip").forEach(chip => {
-      chip.classList.toggle("active", chip.dataset.topic === (topic || ""));
+      const activo = chip.dataset.topic ? activos.includes(chip.dataset.topic) : activos.length === 0;
+      chip.classList.toggle("active", activo);
+      chip.setAttribute("aria-pressed", String(activo));
     });
-    showTopicDescription(topic);
+  }
+
+  // "Todos" (topic vacío) borra la selección; otro chip se prende o se apaga.
+  function toggleTopic(topic) {
+    const activos = window.activeTopicFilters || [];
+    window.activeTopicFilters = !topic ? []
+      : activos.includes(topic) ? activos.filter(t => t !== topic)
+      : [...activos, topic];
+    marcarChips();
+    showTopicDescription();
     update();
   }
 
@@ -144,20 +164,21 @@ export function initSwitches() {
     if (topicSet.size === 0) return;
 
     const allChip = document.createElement("button");
-    allChip.className = "topic-chip" + (window.activeTopicFilter ? "" : " active");
+    allChip.className = "topic-chip";
     allChip.textContent = "Todos";
     allChip.dataset.topic = "";
-    allChip.addEventListener("click", () => selectTopic(null));
+    allChip.addEventListener("click", () => toggleTopic(null));
     container.appendChild(allChip);
 
     topicSet.forEach(topic => {
       const chip = document.createElement("button");
-      chip.className = "topic-chip" + (topic === window.activeTopicFilter ? " active" : "");
+      chip.className = "topic-chip";
       chip.textContent = topic;
       chip.dataset.topic = topic;
-      chip.addEventListener("click", () => selectTopic(topic));
+      chip.addEventListener("click", () => toggleTopic(topic));
       container.appendChild(chip);
     });
+    marcarChips();
   }
 
   // 🔽 DESPLEGABLES PROPIOS ("Pasa por" y "País"): mismo diseño para los dos.

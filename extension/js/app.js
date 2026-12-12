@@ -5,7 +5,7 @@
 // 4. Busca en FamilySearch a las personas que todavía no se consultaron.
 import { obtenerCuenta, esperarLogin, abrirFamilySearch, vigilarCambioDeCuenta } from "./session.js";
 import { cargarFamosos } from "./famosos.js";
-import { generateTrees, applyViewerPortrait, filaPendiente, DEFAULT_PORTRAIT_URL } from "./trees.js";
+import { generateTrees, applyViewerPortrait, actualizarFotoPerfil, filaPendiente, DEFAULT_PORTRAIT_URL } from "./trees.js";
 import { obtenerArbolesUsuario, obtenerRetrato, borrarUsuario } from "./store.js";
 import { SessionExpired } from "./fs-api.js";
 
@@ -216,16 +216,40 @@ function conectarMenu() {
   $("btn-login").addEventListener("click", abrirFamilySearch);
 }
 
+// --- Cuenta en el encabezado: foto de perfil + nombre ---
+
+function ponerFoto(url) {
+  const img = $("cuenta-foto");
+  if (!url) { img.hidden = true; return; }
+  img.onerror = () => { img.hidden = true; };
+  img.src = url;
+  img.hidden = false;
+}
+
+function mostrarCuenta() {
+  $("cuenta-nombre").textContent = cuenta.nombre;
+  const estadoCuenta = $("cuenta-estado");
+  estadoCuenta.title = `Sesión de FamilySearch activa: ${cuenta.nombre}`;
+  estadoCuenta.hidden = false;
+
+  // Primero la foto guardada (aparece al instante); después se consulta
+  // FamilySearch por si cambió.
+  const personId = cuenta.personId;
+  obtenerRetrato(personId).then(guardada => {
+    if (guardada) ponerFoto(guardada);
+    return actualizarFotoPerfil(personId).then(nueva => {
+      if (nueva && nueva !== guardada) ponerFoto(nueva);
+    });
+  }).catch(() => {});
+}
+
 // --- Inicio ---
 
 async function iniciar() {
   mostrarAviso("Conectando con FamilySearch…", false, true);
   cuenta = await asegurarSesion();
 
-  const estadoCuenta = $("cuenta-estado");
-  estadoCuenta.textContent = `✓ ${cuenta.nombre}`;
-  estadoCuenta.title = "Sesión de FamilySearch activa";
-  estadoCuenta.hidden = false;
+  mostrarCuenta();
 
   mostrarAviso("Descargando la lista de famosos…", false, true);
   try {

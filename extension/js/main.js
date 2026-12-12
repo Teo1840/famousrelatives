@@ -124,7 +124,7 @@ window.closePopup = closePopup;
 
 // Estado global
 window.currentIndex = 0;
-window.activeTopicFilter = null;
+window.activeTopicFilters = [];
 window.activeAncestorFilter = null;
 window.activePaisFilter = null;
 
