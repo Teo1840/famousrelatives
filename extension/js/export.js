@@ -70,6 +70,13 @@ document.addEventListener("DOMContentLoaded", () => {
     // Cosas de la extensión que no sirven en el archivo descargado.
     ["login-panel", "app-aviso", "progreso-busqueda", "cuenta-estado"]
       .forEach(id => bodyClone.querySelector("#" + id)?.remove());
+    // Los desplegables guardan una firma para no redibujarse si nada cambió;
+    // si se copia, el archivo no reconstruye las opciones y quedan sin eventos.
+    bodyClone.querySelectorAll("[data-sig]").forEach(el => el.removeAttribute("data-sig"));
+    bodyClone.querySelectorAll(".pais-dropdown-list").forEach(el => { el.hidden = true; });
+    // El archivo arranca sin categoría elegida: sin descripción de categoría.
+    const topicDesc = bodyClone.querySelector("#topic-description");
+    if (topicDesc) { topicDesc.innerHTML = ""; topicDesc.style.display = "none"; }
 
     let bodyHTML = bodyClone.innerHTML;
 

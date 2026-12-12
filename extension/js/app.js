@@ -134,7 +134,7 @@ async function actualizarPuntoNuevas() {
 // --- Búsqueda en FamilySearch ---
 
 async function buscar(forceRefresh = false) {
-  if (estado.running || !lista.famosos.length) return;
+  if (!cuenta || estado.running || !lista.famosos.length) return;
 
   Object.assign(estado, { running: true, current: 0, total: lista.famosos.length });
   window.seguirProcesamiento?.();
@@ -164,6 +164,8 @@ async function buscar(forceRefresh = false) {
 }
 
 async function actualizarTodo() {
+  if (!cuenta || !lista.famosos.length) return;
+  if (estado.running) { alert("Esperá a que termine la búsqueda en curso."); return; }
   const key = "ultimoActualizar:" + cuenta.personId;
   const { [key]: ultimo } = await chrome.storage.local.get(key);
   const espera = ultimo ? FORCE_REFRESH_COOLDOWN_MS - (Date.now() - ultimo) : 0;
@@ -177,7 +179,7 @@ async function actualizarTodo() {
     "Vas a volver a consultar TODAS las personas en FamilySearch, ignorando lo guardado.\n\n" +
     "Para no saturar FamilySearch, las consultas van más lentas, así que puede tardar varios minutos.\n\n¿Continuar?"
   );
-  if (!ok) return;
+  if (!ok || estado.running) return;
   await chrome.storage.local.set({ [key]: Date.now() });
   buscar(true);
 }
@@ -202,6 +204,7 @@ function conectarMenu() {
   $("btn-abrir-fs").addEventListener("click", () => { cerrar(); abrirFamilySearch(); });
   $("btn-borrar-datos").addEventListener("click", async () => {
     cerrar();
+    if (!cuenta) return;
     if (estado.running) { alert("Esperá a que termine la búsqueda."); return; }
     if (!confirm("Se van a borrar los parientes guardados de esta cuenta en esta computadora. " +
                  "La próxima vez se vuelven a buscar en FamilySearch.\n\n¿Continuar?")) return;
