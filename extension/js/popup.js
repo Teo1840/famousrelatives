@@ -114,7 +114,6 @@ function renderPopupInfo(a) {
     <p><b>Cercanía:</b> ${escapeHtml(valor)}</p>
     <p><b>Código:</b> <a href="https://www.familysearch.org/es/tree/person/details/${encodeURIComponent(code)}" target="_blank" rel="noopener">${escapeHtml(code)}</a></p>
     ${wiki ? `<a class="card-wiki" href="${wiki}" target="_blank" rel="noopener">Wikipedia ↗</a>` : ""}
-    <pre>${escapeHtml(a.detalle)}</pre>
   `;
 
   // Foto rota → foto genérica (las extensiones no permiten onerror="..." en el HTML).

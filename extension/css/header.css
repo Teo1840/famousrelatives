@@ -961,19 +961,6 @@ body.dark-mode .menu-btn:hover {
   margin: 12px 0 2px;
 }
 
-#popup-body pre {
-  align-self: stretch;
-  margin: 16px 0 0;
-  padding: 12px 14px;
-  border: 1px solid var(--surface-border);
-  border-radius: 12px;
-  background: var(--popup-pre);
-  color: var(--text);
-  font-size: 0.85em;
-  line-height: 1.5;
-  text-align: left;
-}
-
 .popup-content #mynetwork {
   flex: 1 1 auto;
   min-width: 0;
@@ -989,6 +976,36 @@ body.dark-mode .menu-btn:hover {
 
   #popup-body {
     flex-basis: auto;
+  }
+}
+
+/* Barra de desplazamiento del popup: fina, redondeada y en el verde de la página.
+   El #popup le gana a la regla de modo oscuro de base.css (body.dark-mode ::-webkit-scrollbar). */
+#popup .popup-content::-webkit-scrollbar {
+  width: 16px;
+}
+
+#popup .popup-content::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 16px 0;
+}
+
+#popup .popup-content::-webkit-scrollbar-thumb {
+  background: var(--chip-active-bg);
+  border: 4px solid var(--popup-bg);
+  border-radius: 999px;
+}
+
+#popup .popup-content::-webkit-scrollbar-thumb:hover {
+  background: var(--card-kin-border);
+  border-width: 3px;
+}
+
+/* Navegadores sin ::-webkit-scrollbar (Firefox) */
+@supports not selector(::-webkit-scrollbar) {
+  #popup .popup-content {
+    scrollbar-width: thin;
+    scrollbar-color: var(--chip-active-bg) transparent;
   }
 }
 

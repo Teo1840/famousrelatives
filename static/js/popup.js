@@ -120,7 +120,6 @@ function renderPopupInfo(a) {
     <p><b>${'Cercanía'}:</b> ${valor}</p>
     <p><b>Código:</b> <a href="https://www.familysearch.org/en/tree/person/details/${a.person_code}" target="_blank" rel="noopener">${a.person_code}</a></p>
     ${a.wiki ? `<a class="card-wiki" href="${a.wiki}" target="_blank" rel="noopener">Wikipedia ↗</a>` : ""}
-    <pre>${a.detalle || ''}</pre>
   `;
 }
 
