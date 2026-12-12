@@ -13,9 +13,9 @@ function descendantTerm(n, female) {
   if (n === 1) return female ? "hija" : "hijo";
   if (n === 2) return `niet${s}`;
   if (n === 3) return `bisniet${s}`;
-  if (n === 4) return `tataranieto${female ? "a" : ""}`;
+  if (n === 4) return `tataraniet${s}`;
   const degree = n - 3;
-  return `${degree}° tataranieto${female ? "a" : ""}`;
+  return `${degree}° tataraniet${s}`;
 }
 
 const ORDINALS_MALE   = ["", "", "segundo", "tercero", "cuarto", "quinto", "sexto", "séptimo", "octavo", "noveno", "décimo"];

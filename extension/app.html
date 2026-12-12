@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Famous Relatives</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
@@ -17,7 +18,7 @@
 <div class="title-row">
   <h1 class="app-title"><svg class="app-logo" viewBox="0 0 24 24" aria-hidden="true"><rect x="10.6" y="15" width="2.8" height="8" fill="#6e4828"/><g fill="#4a9e22"><circle cx="12" cy="6" r="5"/><ellipse cx="7.5" cy="12" rx="5.5" ry="5"/><ellipse cx="16.5" cy="12" rx="5.5" ry="5"/></g></svg>Famous Relatives</h1>
 
-  <div id="dashboard-header" style="text-align:center; padding: 10px;">
+  <div id="dashboard-header">
     <div class="header-actions">
       <p id="cuenta-estado" class="success-text" hidden></p>
 
@@ -44,7 +45,7 @@
       </div>
     </div>
 
-    <p id="progreso-busqueda" class="procesando" hidden style="margin: 6px 0 0; font-size: 0.95rem;"></p>
+    <p id="progreso-busqueda" class="procesando" hidden></p>
   </div>
 </div>
 
@@ -59,12 +60,12 @@
 </div>
 
 <div id="color-legend">
-  <span class="border-sample"></span><strong>Borde continuo</strong> — parentesco de sangre.
-  <br><span class="border-sample border-sample--politico"></span><strong>Borde punteado</strong> — parentesco político: el camino pasa por un cónyuge (tuyo o de la persona famosa).
-  <br>Podés filtrar los parentescos políticos desde el menú de opciones.
+  <span class="legend-item"><span class="border-sample"></span><span><strong>Borde continuo</strong>: parentesco de sangre</span></span>
+  <span class="legend-item"><span class="border-sample border-sample--politico"></span><span><strong>Borde punteado</strong>: parentesco político (a través de un cónyuge, tuyo o de la persona famosa)</span></span>
+  <span class="legend-hint">Podés ocultar los parentescos políticos desde el botón de opciones.</span>
 </div>
 
-<div class="flex-container">
+<div class="flex-container toolbar">
   <!-- BOTON DE DESCARGA -->
   <!-- From Uiverse.io by vinodjangid07 -->
   <button class="btn-download" type="button" aria-label="Descargar">
@@ -115,13 +116,13 @@
       </svg>
     </button>
 
-    <div id="settings-actions">
+    <div id="settings-actions" role="group" aria-label="Opciones">
       <div class="switch-wrapper">
         <label class="switch">
           <input type="checkbox" id="switch-coParentIsPathPerson">
           <span class="slider"></span>
         </label>
-        <span class="status-text">No incluir parentescos a través de mi cónyuge*</span>
+        <label for="switch-coParentIsPathPerson" class="status-text">No incluir parentescos a través de mi cónyuge*</label>
       </div>
 
       <div class="switch-wrapper">
@@ -129,7 +130,7 @@
           <input type="checkbox" id="switch-coParentIsTargetPerson">
           <span class="slider"></span>
         </label>
-        <span class="status-text">No incluir parentescos a través del cónyuge de la persona</span>
+        <label for="switch-coParentIsTargetPerson" class="status-text">No incluir parentescos a través del cónyuge de la persona</label>
       </div>
 
       <div class="switch-wrapper">
@@ -137,14 +138,14 @@
           <input type="checkbox" id="switch-sortByAsc">
           <span class="slider"></span>
         </label>
-        <span class="status-text">Ordenar por cercanía al antepasado</span>
+        <label for="switch-sortByAsc" class="status-text">Ordenar por cercanía al antepasado</label>
       </div>
     </div>
   </div>
 </div>
 
 <!-- Chips de categorías (los arma switch.js) -->
-<div id="topic-filters" class="flex-container"></div>
+<div id="topic-filters" class="flex-container topic-filters"></div>
 <div id="topic-description" style="display:none"></div>
 
 <div class="flex-container">

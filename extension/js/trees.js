@@ -11,6 +11,11 @@ const MAX_WORKERS = 2;
 // Segundos entre consultas durante "Actualizar mis árboles".
 const FORCE_REFRESH_RATE_INTERVAL = 0.5;
 
+// Sube cuando cambia cómo se arma el camino directo: los guardados con una
+// versión anterior se vuelven a buscar. 2 = ya no se pierde una generación
+// cuando el padre consultado es pariente de sangre.
+const DIRECT_PATH_VERSION = 2;
+
 export const DEFAULT_PORTRAIT_URL = "https://upload.wikimedia.org/wikipedia/commons/9/99/Sample_User_Icon.png";
 
 // --Simplificar JSON--
@@ -113,8 +118,12 @@ function buildTreeData(parsed, famoso, extraParsed) {
   const coParentIsTargetPerson = isSpouse(target);
 
   if ((coParentIsTargetPerson || parsed.coParentIsPathPerson) && extraParsed) {
+    // extraParsed es el camino hasta un padre de la persona famosa. Si ese
+    // padre entra como cónyuge de mi pariente, se reemplaza por la persona
+    // (que es hija de ese pariente). Si el padre es pariente de sangre, queda
+    // en el camino y la persona va debajo.
     const extraDesc = extraParsed.desc.slice();
-    if (extraDesc.length) extraDesc.pop();
+    if (extraDesc.at(-1)?.conyuge) extraDesc.pop();
     extraDesc.push(buildPerson(target));
 
     directPath = {
@@ -141,10 +150,20 @@ function buildTreeData(parsed, famoso, extraParsed) {
   };
 }
 
-// Árbol que necesita camino directo, no lo tiene y no se confirmó que no exista.
+// Árbol que necesita camino directo y no lo tiene (sin confirmar que no
+// exista), o lo tiene armado con una versión anterior.
 function directPathPending(tree) {
   const needsDirect = tree.coParentIsTargetPerson || tree.mainPath?.coParentIsPathPerson;
-  return !!needsDirect && tree.directPath == null && !tree.directPathChecked;
+  if (!needsDirect) return false;
+  if (tree.directPath == null) return !tree.directPathChecked;
+  return tree.directPathVersion !== DIRECT_PATH_VERSION;
+}
+
+// Fila guardada (de store.js) que hay que volver a buscar en FamilySearch.
+export function filaPendiente(row) {
+  if (!row) return true;
+  if (!row.found) return false;
+  return !row.data?.name || !row.data?.person_code || directPathPending(row.data);
 }
 
 // El cache no vence solo: se ignora con "Actualizar mis árboles" o cuando
@@ -203,6 +222,7 @@ async function processOne(famoso, viewer, forceRefresh, rate) {
 
   const tree = buildTreeData(parsed, famoso, extraParsed);
   tree.directPathChecked = directChecked;
+  tree.directPathVersion = DIRECT_PATH_VERSION;
   await guardarArbol(viewer, code, tree, true);
   return tree;
 }

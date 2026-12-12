@@ -208,6 +208,7 @@ def _process_one(codigo, session, token, viewer_state, user_id, force_refresh, c
 
     tree = build_tree_data(parsed, codigo, extra_parsed)
     tree["directPathChecked"] = direct_checked
+    tree["directPathVersion"] = DIRECT_PATH_VERSION
 
     save_tree(persona_id, user_id, viewer_state.person_id, tree)
 
@@ -300,7 +301,7 @@ def get_cached_tree(persona_id, user_id, force_refresh=False):
 
     if cached_data and cached_data.get("name") and cached_data.get("person_code"):
         if _direct_path_pending(cached_data):
-            print(f"♻️ Falta el camino directo para {persona_id}, se vuelve a buscar", flush=True)
+            print(f"♻️ Camino directo faltante o viejo para {persona_id}, se vuelve a buscar", flush=True)
             return None
         print(f"💾 Cache válido para {persona_id}", flush=True)
         return cached_data
@@ -309,11 +310,22 @@ def get_cached_tree(persona_id, user_id, force_refresh=False):
     return None
 
 
+# Sube cuando cambia cómo se arma el camino directo: los guardados con una
+# versión anterior se vuelven a buscar. 2 = ya no se pierde una generación
+# cuando el padre consultado es pariente de sangre. Igual que en trees.js.
+DIRECT_PATH_VERSION = 2
+
+
 def _direct_path_pending(tree):
-    """Árbol que necesita camino directo, no lo tiene y no se confirmó que no exista
-    (falló la consulta extra, o se guardó antes de existir este chequeo)."""
+    """Árbol que necesita camino directo y no lo tiene (falló la consulta extra,
+    o se guardó antes de existir este chequeo), o lo tiene armado con una
+    versión anterior de build_tree_data."""
     needs_direct = tree.get("coParentIsTargetPerson") or (tree.get("mainPath") or {}).get("coParentIsPathPerson")
-    return bool(needs_direct) and tree.get("directPath") is None and not tree.get("directPathChecked")
+    if not needs_direct:
+        return False
+    if tree.get("directPath") is None:
+        return not tree.get("directPathChecked")
+    return tree.get("directPathVersion") != DIRECT_PATH_VERSION
 
 
 def save_tree(persona_id, user_id, viewer_person_id, tree_data):
@@ -399,7 +411,10 @@ def build_tree_data(parsed, codigo, extra_parsed=None):
         extra_desc = extra_parsed["desc"][:]
         extra_apex = extra_parsed["ancestor"]
 
-        if len(extra_desc) > 0:
+        # extra_parsed es el camino hasta un padre de la persona famosa. Si ese
+        # padre entra como cónyuge de mi pariente, se reemplaza por la persona;
+        # si es pariente de sangre, queda y la persona va debajo.
+        if extra_desc and extra_desc[-1].get("conyuge"):
             extra_desc.pop()
 
         extra_target = build_person(target)

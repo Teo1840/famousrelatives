@@ -5,8 +5,8 @@
 // 4. Busca en FamilySearch a las personas que todavía no se consultaron.
 import { obtenerCuenta, esperarLogin, abrirFamilySearch, vigilarCambioDeCuenta } from "./session.js";
 import { cargarFamosos } from "./famosos.js";
-import { generateTrees, applyViewerPortrait, DEFAULT_PORTRAIT_URL } from "./trees.js";
-import { obtenerArbolesUsuario, obtenerIdsProcesados, obtenerRetrato, borrarUsuario } from "./store.js";
+import { generateTrees, applyViewerPortrait, filaPendiente, DEFAULT_PORTRAIT_URL } from "./trees.js";
+import { obtenerArbolesUsuario, obtenerRetrato, borrarUsuario } from "./store.js";
 import { SessionExpired } from "./fs-api.js";
 
 // "Actualizar mis árboles" vuelve a consultar a todos: como mucho cada 5 minutos.
@@ -114,11 +114,13 @@ window.recargarArboles = async (forzar = false) => {
 };
 
 // --- Personas nuevas (punto rojo) ---
+// Nuevas = nunca buscadas, o guardadas con un camino que hay que rehacer.
 
 async function contarNuevas() {
   if (!cuenta) return 0;
-  const ids = await obtenerIdsProcesados(cuenta.personId);
-  return lista.famosos.filter(f => !ids.has(f.person_code)).length;
+  const rows = await obtenerArbolesUsuario(cuenta.personId);
+  const porCodigo = new Map(rows.map(r => [r.person_code, r]));
+  return lista.famosos.filter(f => filaPendiente(porCodigo.get(f.person_code))).length;
 }
 
 async function actualizarPuntoNuevas() {
@@ -246,6 +248,9 @@ window.arbolesPromise = iniciar();
 window.arbolesPromise.then(() => setTimeout(async () => {
   // Si entra otra cuenta de FamilySearch (o se cierra la sesión), recargar.
   vigilarCambioDeCuenta(async () => {
+    // Al cambiar de cuenta la cookie se borra y se vuelve a poner: se espera
+    // un poco para no recargar en el medio.
+    await sleep(2000);
     let c;
     try { c = await obtenerCuenta(); } catch (_) { return; }
     if (c?.personId !== cuenta.personId) location.reload();

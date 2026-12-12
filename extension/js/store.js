@@ -31,6 +31,8 @@ async function run(storeName, mode, fn) {
     const req = fn(tx.objectStore(storeName));
     tx.oncomplete = () => resolve(req?.result);
     tx.onerror = () => reject(tx.error);
+    // Una transacción abortada (ej. sin espacio) no siempre dispara onerror.
+    tx.onabort = () => reject(tx.error || new DOMException("Transacción abortada", "AbortError"));
   });
 }
 
@@ -48,11 +50,6 @@ export function guardarArbol(viewer, personCode, data, found = true) {
 
 export function obtenerArbolesUsuario(viewer) {
   return run("arboles", "readonly", s => s.index("viewer").getAll(viewer));
-}
-
-export async function obtenerIdsProcesados(viewer) {
-  const rows = await obtenerArbolesUsuario(viewer);
-  return new Set(rows.map(r => r.person_code));
 }
 
 export function guardarRetrato(viewer, url) {

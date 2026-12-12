@@ -95,6 +95,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Famous Relatives</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='10.6' y='15' width='2.8' height='8' fill='%236e4828'/%3E%3Cg fill='%234a9e22'%3E%3Ccircle cx='12' cy='6' r='5'/%3E%3Cellipse cx='7.5' cy='12' rx='5.5' ry='5'/%3E%3Cellipse cx='16.5' cy='12' rx='5.5' ry='5'/%3E%3C/g%3E%3C/svg%3E">
 

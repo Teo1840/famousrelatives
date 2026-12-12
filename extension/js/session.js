@@ -68,10 +68,12 @@ export function esperarLogin() {
 
 // Llama a onCambio cuando se abre o cierra sesión en FamilySearch en otra
 // pestaña (por ejemplo, entra otra persona de la familia).
+// "overwrite" es el borrado previo a poner un valor nuevo: ese aviso se ignora
+// porque enseguida llega el de la cookie nueva.
 export function vigilarCambioDeCuenta(onCambio) {
-  chrome.cookies.onChanged.addListener(({ cookie, removed }) => {
-    if (cookie.domain.endsWith("familysearch.org") && cookie.name === "fssessionid" && !removed) {
-      onCambio();
-    }
+  chrome.cookies.onChanged.addListener(({ cookie, removed, cause }) => {
+    if (!cookie.domain.endsWith("familysearch.org") || cookie.name !== "fssessionid") return;
+    if (removed && cause === "overwrite") return;
+    onCambio();
   });
 }

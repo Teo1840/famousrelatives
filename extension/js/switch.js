@@ -128,6 +128,12 @@ export function initSwitches() {
     const topicSet = new Set();
     (window.arboles || []).forEach(a => (a.topics || []).forEach(t => topicSet.add(t)));
 
+    // La categoría elegida ya no existe (se quitó de la lista): volver a "Todos".
+    if (window.activeTopicFilter && !topicSet.has(window.activeTopicFilter)) {
+      window.activeTopicFilter = null;
+      showTopicDescription(null);
+    }
+
     if (topicSet.size === 0) return;
 
     const allChip = document.createElement("button");
