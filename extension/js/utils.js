@@ -8,7 +8,7 @@ export function generarUUID() {
   }
 }
 
-// Texto que viene de afuera (FamilySearch, Supabase) → seguro para meter en
+// Texto que viene de afuera (FamilySearch, GitHub) → seguro para meter en
 // innerHTML. Los nombres del árbol de FamilySearch los puede editar cualquiera.
 export function escapeHtml(value) {
   return String(value ?? "")

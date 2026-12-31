@@ -1,16 +1,10 @@
-// Lista de famosos y descripciones de categorías desde Supabase.
-// Si no hay conexión se usa la última copia que se pudo descargar.
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "../config.js";
+// Lista de famosos y descripciones de categorías desde GitHub.
+// Si no se puede descargar se usa la última copia guardada y, si no hay
+// ninguna, la que viene incluida en la extensión (famosos.json).
+import { LISTA_URL } from "../config.js";
 
 const CACHE_KEY = "famososCache";
-
-async function leerTabla(tabla) {
-  const r = await fetch(`${SUPABASE_URL}/rest/v1/${tabla}?select=*`, {
-    headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` },
-  });
-  if (!r.ok) throw new Error(`Supabase ${tabla}: HTTP ${r.status}`);
-  return r.json();
-}
+const TIMEOUT_MS = 10000;
 
 function normalizar(f) {
   return {
@@ -23,22 +17,27 @@ function normalizar(f) {
   };
 }
 
+async function leerLista(url, opciones) {
+  const r = await fetch(url, opciones);
+  if (!r.ok) throw new Error(`Lista de famosos: HTTP ${r.status}`);
+  const json = await r.json();
+  if (!Array.isArray(json?.famosos)) throw new Error("Lista de famosos: formato inválido");
+  const famosos = json.famosos.map(normalizar).filter(f => f.person_code && f.name);
+  if (!famosos.length) throw new Error("Lista de famosos: vacía");
+  return { famosos, categorias: json.categorias || {} };
+}
+
 // { famosos: [...], categorias: { nombre: descripcionHtml }, offline: bool }
 export async function cargarFamosos() {
+  let data;
   try {
-    const [famosos, categorias] = await Promise.all([leerTabla("famosos"), leerTabla("categorias")]);
-    const data = {
-      famosos: famosos.map(normalizar).filter(f => f.person_code && f.name),
-      categorias: Object.fromEntries(
-        categorias.filter(c => c.descripcion).map(c => [c.nombre, c.descripcion])
-      ),
-    };
-    await chrome.storage.local.set({ [CACHE_KEY]: data });
-    return { ...data, offline: false };
+    data = await leerLista(LISTA_URL, { cache: "no-cache", signal: AbortSignal.timeout(TIMEOUT_MS) });
   } catch (err) {
     console.warn("No se pudo descargar la lista de famosos:", err);
-    const { [CACHE_KEY]: cached } = await chrome.storage.local.get(CACHE_KEY);
-    if (cached) return { ...cached, offline: true };
-    throw new Error("No se pudo descargar la lista de famosos. Revisá tu conexión a internet.", { cause: err });
+    const { [CACHE_KEY]: guardada } = await chrome.storage.local.get(CACHE_KEY);
+    const copia = guardada || await leerLista(chrome.runtime.getURL("famosos.json"));
+    return { ...copia, offline: true };
   }
+  await chrome.storage.local.set({ [CACHE_KEY]: data });
+  return { ...data, offline: false };
 }

@@ -100,7 +100,7 @@ export function initSwitches() {
     window.currentIndex = 0;
   }
 
-  // Descripción de cada categoría: viene de la tabla "categorias" de Supabase
+  // Descripción de cada categoría: viene de "categorias" en famosos.json
   // (app.js la deja en window.CATEGORIAS; el HTML exportado la trae incluida).
   const TOPIC_DESCRIPTIONS = window.CATEGORIAS || {};
 

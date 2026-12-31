@@ -1,6 +1,6 @@
 // Arranque de la app dentro de la extensión (reemplaza a app.py).
 // 1. Se asegura de que haya sesión de FamilySearch.
-// 2. Descarga la lista de famosos de Supabase.
+// 2. Descarga la lista de famosos de GitHub.
 // 3. Arma los árboles guardados y se los pasa a main.js (window.arbolesPromise).
 // 4. Busca en FamilySearch a las personas que todavía no se consultaron.
 import { obtenerCuenta, esperarLogin, abrirFamilySearch, vigilarCambioDeCuenta } from "./session.js";
@@ -79,7 +79,7 @@ function serializar(a) {
 }
 
 // Árboles guardados + datos actuales de la lista (categorías, descripción,
-// Wikipedia, países), así editar Supabase no obliga a volver a consultar
+// Wikipedia, países), así editar la lista no obliga a volver a consultar
 // FamilySearch. Las personas que se sacaron de la lista no se muestran.
 async function armarArboles() {
   const [rows, retrato] = await Promise.all([
@@ -254,7 +254,7 @@ async function iniciar() {
   mostrarAviso("Descargando la lista de famosos…", false, true);
   try {
     lista = await cargarFamosos();
-    mostrarAviso(lista.offline ? "Sin conexión: se muestra la última lista de famosos guardada." : "");
+    mostrarAviso(lista.offline ? "No se pudo actualizar la lista de famosos: se muestra la última copia disponible." : "");
   } catch (e) {
     mostrarAviso(e.message, true);
   }
